@@ -1,2 +1,11 @@
 @use './scss/normalize';
 @use './scss/variables/variables' as *;
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: $background;
+  color: $text-primary;
+  font-family: $font;
+  -webkit-font-smoothing: antialiased;
+}

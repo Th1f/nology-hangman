@@ -1,0 +1,93 @@
+@use '../../../scss/variables/variables' as *;
+
+@use '../../../scss/mixins/layout' as * ;
+
+.contentCardContainer{
+    border-radius: 12px;
+    background-color: white;
+    border: 1px solid $card-border;
+    box-shadow: 0 4px 16px $card-shadow;
+    flex:1;
+    min-width: 0;
+    overflow: hidden;
+    transition: box-shadow 0.2s ease;
+    &:focus-within{
+        box-shadow: 0 6px 22px rgba(45,108,180,0.16);
+    }
+    &.translated{
+        background-color: $text-primary;
+        border-color: $text-primary;
+        .cardHeader{
+            color: rgba(255,255,255,0.55);
+        }
+        .divider{
+            background-color: rgba(255,255,255,0.12);
+        }
+        .cardAction{
+            color: rgba(255,255,255,0.75);
+            &:hover:not(:disabled){
+                color: #fff;
+            }
+        }
+    }
+    .cardHeader{
+        justify-content: space-between;
+        align-items: center;
+        padding: 0.9rem 1rem;
+        font-size: 0.7rem;
+        letter-spacing: 0.08em;
+        color: $text-secondary;
+        @include flex()
+    }
+    .cardAction{
+        all: unset;
+        cursor: pointer;
+        font-size: 0.7rem;
+        letter-spacing: 0.08em;
+        color: $accent;
+        transition: opacity 0.2s ease, color 0.2s ease;
+        &:hover:not(:disabled){
+            opacity: 0.7;
+        }
+        &:disabled{
+            color: $text-secondary;
+            opacity: 0.5;
+            cursor: default;
+        }
+        &:focus-visible{
+            outline: 2px solid $accent;
+            outline-offset: 2px;
+            border-radius: 3px;
+        }
+    }
+    .divider{
+        height: 1px;
+        background-color: $card-border;
+    }
+    .cardInput{
+        all:unset;
+        display: block;
+        padding: 1.25rem;
+        height: 300px;
+        line-height: 1.6;
+        white-space: pre-wrap;
+        overflow-wrap: break-word;
+        overflow-y: auto;
+        overflow-x: hidden;
+    }
+    textarea.cardInput{
+        cursor: text;
+        &::placeholder{
+            color: $text-secondary;
+        }
+    }
+    .cardOutput{
+        font-family: 'IBM Plex Mono', monospace;
+        color: #fff;
+    }
+    .placeholder{
+        color: rgba(255,255,255,0.35);
+        font-family: $font;
+    }
+    @include flex(column)
+}

@@ -1,0 +1,54 @@
+@use '../../scss/mixins/layout' as *;
+
+@use '../../scss/variables/variables' as * ;
+
+.contentContainer{
+    @include flex(column,1.5rem);
+    .contentToggleContainer{
+        width: 100%;
+        gap: 0.75rem;
+        text-align: center;
+        justify-content: center;
+        align-items: center;
+        > span{
+            color: $text-secondary;
+            font-size: 0.95rem;
+            transition: color 0.2s ease;
+            &.active{
+                color: $text-primary;
+                font-weight: 600;
+            }
+        }
+        .swapButton{
+            @include flex-center();
+            width: 2.5rem;
+            height: 2.5rem;
+            font-size: 1.1rem;
+            line-height: 1;
+            cursor: pointer;
+            border-radius: 100%;
+            border: 1px solid $card-border;
+            background-color: #fff;
+            color: $text-primary;
+            box-shadow: 0 1px 3px $card-shadow;
+            transition: background-color 0.2s ease, color 0.2s ease,
+                transform 0.3s ease, border-color 0.2s ease;
+            &:hover{
+                background-color: $accent;
+                border-color: $accent;
+                color: #fff;
+                transform: rotate(180deg);
+            }
+            &:focus-visible{
+                outline: 2px solid $accent;
+                outline-offset: 2px;
+            }
+        }
+        @include flex-center()
+    }
+    .contentCardsContainer{
+        justify-content: center;
+        align-items: stretch;
+        @include flex(row,1rem)
+    }
+}

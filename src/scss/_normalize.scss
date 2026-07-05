@@ -1,3 +1,4 @@
+@use './variables/variables' as *;
 /*! modern-normalize v3.0.1 | MIT License | https://github.com/sindresorhus/modern-normalize */
 
 /*
@@ -8,6 +9,11 @@ Document
 /**
 Use a better box model (opinionated). Box sizing should not be inherited. (https://www.oddbird.net/2025/09/04/box-model/)
 */
+*{
+  font-family:'IBM Plex Sans', sans-serif;
+  
+}
+
 
 *,
 ::before,
@@ -41,7 +47,8 @@ Remove the margin in all browsers.
 */
 
 body {
-  margin: 0;
+  margin: 3rem;
+  background-color: $background;
 }
 
 /*

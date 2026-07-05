@@ -1,10 +1,13 @@
-import './App.scss';
+import "./App.scss";
+import Content from "./_components/Content/content";
+import Header from "./_components/Header/header";
 
 function App() {
   return (
-    <>
-      <h1>Hello World</h1>
-    </>
+    <div className="app-shell">
+      <Header />
+      <Content />
+    </div>
   );
 }
 
