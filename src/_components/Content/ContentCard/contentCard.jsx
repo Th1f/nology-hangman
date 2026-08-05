@@ -69,15 +69,15 @@ export default function ContentCard({
           value={input}
           onChange={hangleInputVal}
           placeholder={
-            title === "ENGLISH"
-              ? "Type English here…"
-              : "Type Morse code here…"
+            title === "ENGLISH" ? "Type English here…" : "Type Morse code here…"
           }
         ></textarea>
       ) : (
         <div className={`${styles.cardInput} ${styles.cardOutput}`}>
           {content || (
-            <span className={styles.placeholder}>Translation appears here…</span>
+            <span className={styles.placeholder}>
+              Translation appears here…
+            </span>
           )}
         </div>
       )}
